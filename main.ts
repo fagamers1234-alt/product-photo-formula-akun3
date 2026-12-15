@@ -1,14 +1,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const formula =
-  "FORMULA: [product + variant] on [surface], [light: direction + softness], " +
-  "[angle + lens], [background + one prop], [2-3 color palette], [mood], " +
-  "commercial product photo, label tack-sharp, true colors, no hands, no warped text.";
-const example =
-  "EXAMPLE: Amber glass serum dropper on travertine, golden side-light through sheer curtain, " +
-  "low 30-degree angle, 85mm look, blurred spa stones behind, honey and cream palette, " +
-  "serene luxury mood, commercial product photo, label tack-sharp, true colors, no hands, no warped text.";
-const entry = formula + "\n" + example;
+const entry = `FORMULA: [Product] centered on [surface], lit by [lighting], photographed from [camera angle], with [background/props], in a [color palette] palette, [mood] mood, [quality: lens, focus, texture, resolution]
+EXAMPLE: Amber glass perfume bottle centered on rippled travertine, lit by golden-hour side light casting long shadows, photographed from a low 30-degree angle, with soft palm shadows and scattered citrus slices, in a warm amber-and-cream palette, serene luxurious mood, macro detail, crisp label, shallow depth of field, 8K commercial photography`;
 
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", entry + "\n");
+writeFileSync("/output/entry.txt", entry + "\n", "utf8");
+console.log(entry);
